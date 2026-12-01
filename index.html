@@ -116,10 +116,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #buffs{display:flex;gap:4px}#buffs div{width:52px;height:52px;border:2px solid;border-radius:3px;background:#10101acc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 9px/1.1 Nunito,sans-serif;padding:2px}#buffs small{font-size:11px;color:#fff}
 #lvc{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 124px);text-align:right;font:800 15px Nunito,sans-serif;text-shadow:0 1px 3px #000;pointer-events:none}#lvc b{color:#ffd54a;font-size:14px}
 </style>
+<style>
+/* ===== Rapikan tombol & peta ===== */
+#topbar{z-index:3;width:clamp(240px,calc(100% - 330px),460px);gap:4px}
+.tb{gap:4px}
+.tb button{min-height:36px;padding:6px 4px;border-radius:8px;border-color:#6a5acd99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tr{z-index:4}
+#menu{top:50px;right:0;gap:6px;padding:8px;border-radius:14px}
+#menu button{min-height:42px;padding:8px 6px;border-radius:10px;border:1px solid #ffffff22;line-height:1.15}
+#mm{width:128px;height:auto;aspect-ratio:120/104;border-radius:12px;background:#10252cb3;box-shadow:0 3px 0 #0006}
+#mmBtn{position:absolute;left:6px;bottom:6px;min-height:26px;padding:3px 9px;border-radius:8px;font-size:11px;background:#10252cee;color:var(--fg);border:1px solid #ffffff3a}
+#jmp{right:calc(max(18px,env(safe-area-inset-right,0px)) + 124px);bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 22px)}
+#dn{right:calc(max(18px,env(safe-area-inset-right,0px)) + 124px);bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 98px)}
+@media (min-width:820px) and (max-width:1149px){#hot{bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 130px)}}
+#pclose{min-width:44px;min-height:40px}
+#tabs{gap:6px}
+#tabs button{flex:1 1 auto;min-height:38px}
+.row button{flex:none;min-width:64px;min-height:38px;white-space:nowrap}
+#wm{gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) 12px 12px}
+#wmc{width:auto;height:auto;max-width:100%;max-height:calc(100% - 118px)}
+#wmi{max-width:min(560px,100%)}
+#wmx{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));min-width:72px;min-height:42px;border-radius:12px;background:#1a0608;color:#ff3b3b;border:2px solid #c0272d;font-weight:900}
+</style>
 <div id="app" class="pre">
 <canvas class="full" id="gl" aria-label="Dunia 3D pemancingan"></canvas>
 <canvas class="full" id="fx"></canvas>
-<div class="hud" id="tl"><span class="chip" id="coin"></span><span class="chip" id="place"></span><span class="chip" id="wxc"></span><span class="chip" id="airc" hidden></span><span class="chip" id="bufc" hidden></span><span class="chip" id="huntc" hidden></span><div id="buffs"></div><canvas id="mm" width="120" height="104" aria-label="Minimap"></canvas></div>
+<div class="hud" id="tl"><span class="chip" id="coin"></span><span class="chip" id="place"></span><span class="chip" id="wxc"></span><span class="chip" id="airc" hidden></span><span class="chip" id="bufc" hidden></span><span class="chip" id="huntc" hidden></span><div id="buffs"></div><canvas id="mm" width="120" height="104" aria-label="Minimap"></canvas><button id="mmBtn" class="dim" onclick="document.getElementById('bMap').click()" aria-label="Buka peta dunia">🗺️ Peta</button></div>
 <div class="hud" id="tr"><button id="bBag" title="Kantong"><i>🎒</i>Kantong</button><button class="dim" id="bTas" title="Bestiary"><i>📖</i>Index</button><button class="dim" id="bAv" title="Avatar"><i>🧍</i>Avatar</button><button id="bMap" title="Peta"><i>🗺️</i>Peta</button><button class="dim" id="bMenu" title="Menu" aria-expanded="false"><i>☰</i>Menu</button><div id="menu" hidden><button class="dim" id="bRot">Putar layar</button><button class="dim" id="bFull">Layar penuh</button><button class="dim" id="bMute"></button><button class="dim" id="bQ"></button><button class="dim" id="bView"></button><button class="dim" id="bCam">Reset kamera</button><button class="dim" id="bMp">Main Bareng</button></div></div>
 <div id="topbar"><div id="cmps"></div><div class="tb"><button id="tbShop">Shop</button><button id="tbMenu">Menu</button><button id="tbAq">Aquariums</button></div></div><div id="lvc"></div><div id="nav" hidden></div><div id="msg" aria-live="polite"></div><div id="wm" hidden><b style="font:400 22px var(--disp)">Peta Dunia</b><canvas id="wmc" width="690" height="598"></canvas><div id="wmi"></div><button id="wmx">Tutup</button></div>
 <div id="card" hidden><canvas width="400" height="160"></canvas><b></b><div></div></div>
